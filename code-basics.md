@@ -1,13 +1,13 @@
 # command lines
 
 ### sed
-```bash
+```shell
 #replace 0 by dot ( . )
 sed 's/\ 0/\ ./g' file
 ```
 
 ### cut and paste
-```bash
+```awk
 cut -d " " -f 2- myOut.txt > geno.temp 
 awk '{print $1}' gens_eblup.txt>IDs
 paste -d " " geno.temp IDs > geno.file
@@ -16,13 +16,13 @@ rm geno.temp
 ```
 
 ### zip
-```bash
+```shell
 #zip(package) a directory
 zip -r myZip.zip Hao/myDirectory
 ```
 
 ### link
-```
+```shell
 #symbolic link
 ln -s oriFile destFile
 ln -s ori/* . #link all files in one directory to another
@@ -34,19 +34,19 @@ Raw
 ```
 
 ### du
-```bash
+```shell
 #show sized in megabytes for all directories
 du -sm *
 ```
 
 ### tr
-```
+```shell
 #remove quote (" ")
 tr -d '"' < file
 ```
 
 ### cat
-```
+```shell
 #cat with EOF
 cat <<EOF >foo.txt
 #First line.
@@ -56,7 +56,7 @@ cat <<EOF >foo.txt
 ```
 
 ### awk
-```
+```awk
 awk 'BEGIN{FS=","}{NR>1; if($7==1)print $1}' trn_phens.csv|sort >trn.male.ID  #always remember sorting
 awk 'BEGIN{FS=","}{NR>1; if($7==2)print $1}' trn_phens.csv|sort >trn.female.ID
 
@@ -67,7 +67,7 @@ join -v1 geno.sorted trn.male.ID > geno.male.train.rm
 
 # interactive tools
 ### vim
-```
+```shell
 :set nu                 :show the line numbers
 # + shift + g           :go to a certain line
 :5,12 s/foo/bar/g       :substitute line 5 to 12
@@ -92,7 +92,7 @@ ZZ              exit and save change
 ```
 
 ### htop
-```
+```shell
 A table is shown below to summarize key htop commands.
 
 Function Key \\\\	Description \\\\\
